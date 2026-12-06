@@ -77,6 +77,8 @@ The project is currently progressing through P1, focusing on controlled state up
 
 The system is not yet a complete end-user product. Features described in the project vision and architectural concepts represent ongoing development goals unless explicitly identified as implemented.
 
+For verified milestones, test results, and remaining work, see the [Development Status](docs/DEVELOPMENT_STATUS.md).
+
 6. Future Research Directions
 
 Potential research directions include:

@@ -2,7 +2,7 @@
 
 **Project:** Persistent Virtual Character System (PVCS)  
 **Development Stage:** Active Development  
-**Last Verified:** November 30, 2026
+**Last Verified:** December 5, 2026
 
 ## 1. Current Overview
 
@@ -16,7 +16,7 @@ Development is currently focused on establishing a reliable and controlled chara
 
 ### P0 — Engineering Foundation
 
-<badge>Completed</badge>
+**Status: Completed**
 
 **Status: Completed on November 28, 2026**
 
@@ -47,7 +47,7 @@ P0 established a verified foundation for subsequent development.
 
 ### P1 — Controlled State Management
 
-<badge color="success">In Progress</badge>
+**Status: In Progress**
 
 P1 focuses on the mechanisms required to safely update and maintain persistent character state.
 
@@ -77,22 +77,22 @@ The foundational journal-writing mechanism has been implemented, including trans
 
 The compare-and-swap (CAS) mechanism has been developed as part of the state-management infrastructure.
 
-**6. Idempotency and Request Integrity Foundation**
+**6. Request Integrity Foundation**
 
-The commit receipt schema and request-digest infrastructure have been implemented.
+The commit receipt schema and request-digest implementation have been added and tested in the current local working tree.
 
 This includes:
 
-- A dedicated commit receipt data structure.
+- A dedicated commit receipt database table and migration.
 - Database migration support.
-- Protection against unauthorized receipt modification.
+- Constraints and triggers that protect stored receipts from modification.
 - Canonical JSON serialization using RFC 8785-compatible canonicalization.
 - SHA-256 request digest generation.
-- Independent verification using fixed test vectors.
+- Verification using fixed test vectors.
 
 #### Latest Verification Results
 
-As of November 30, 2026:
+##### Historical verification — November 30, 2026
 
 | Verification | Result |
 |---|---:|
@@ -103,17 +103,25 @@ As of November 30, 2026:
 | Canonicalization verification | Passed |
 | Request digest test vectors | Passed |
 
-These are results from their respective verification runs, not an aggregate count of unique tests.
+These are historical results from their respective November 30 verification runs. The test counts are separate and are not combined; they do not represent the current uncommitted working tree.
+
+##### Targeted local verification — December 5, 2026
+
+| Verification | Result |
+|---|---:|
+| Relevant Vitest files | 5 passed |
+| Relevant Vitest tests | 57 passed |
+
+This run covered migration and receipt constraints, request-digest vectors, gateway preflight, CAS, and journal writing. These are separate component tests; they do not verify receipt persistence and replay through a commit primitive or the complete atomic state-commit pipeline. The run was performed against an uncommitted local working tree. The December 5 results are a separate run and are not added to the historical counts above.
 
 #### Remaining P1 Work
 
-The complete state-commit pipeline has not yet been completed.
+The commit receipt primitive and complete state-commit pipeline have not yet been completed.
 
 Remaining work includes:
 
-- Completing the commit receipt primitive.
+- Implementing receipt writes, repeated-request replay, and conflict handling.
 - Integrating CAS, journal writing, and commit receipts into one atomic transaction.
-- Implementing reliable request replay and conflict handling.
 - Completing authorization and state-transition verification.
 - Testing transaction atomicity and rollback behavior.
 - Verifying the complete state-update workflow through end-to-end tests.
