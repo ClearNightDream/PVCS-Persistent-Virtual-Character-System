@@ -16,8 +16,6 @@ Development is currently focused on establishing a reliable and controlled chara
 
 ### P0 — Engineering Foundation
 
-**Status: Completed**
-
 **Status: Completed on November 28, 2026**
 
 P0 established the initial engineering foundation of PVCS.
@@ -39,7 +37,7 @@ Completed work includes:
 | TypeScript type checking | Passed |
 | Vitest test suite | 13/13 passed |
 | SQL regression baseline | 61/61 passed |
-| GATE-9 SQL verification | 30/30 passed |
+| Additional SQL verification | 30/30 passed |
 | Database initialization checks | Passed |
 | Schema corruption detection | Passed |
 
@@ -63,7 +61,7 @@ The initial user-input event infrastructure and foundational data access mechani
 
 The CommitGateway contract and its authorization boundaries have been defined.
 
-The current authorization design restricts automatic state updates to narrowly defined operations involving the character's dynamic mood state.
+State updates are subject to system governance and commit-validation constraints.
 
 **3. Validation and Preflight Checks**
 
@@ -79,13 +77,11 @@ The compare-and-swap (CAS) mechanism has been developed as part of the state-man
 
 **6. Request Integrity Foundation**
 
-The commit receipt schema and request-digest implementation have been added and tested in the current local working tree.
+The commit receipt schema and migration have been implemented, and schema constraints have been validated. The request-digest implementation has also been added and tested in the current local working tree.
 
 This includes:
 
-- A dedicated commit receipt database table and migration.
 - Database migration support.
-- Constraints and triggers that protect stored receipts from modification.
 - Canonical JSON serialization using RFC 8785-compatible canonicalization.
 - SHA-256 request digest generation.
 - Verification using fixed test vectors.
@@ -97,9 +93,9 @@ This includes:
 | Verification | Result |
 |---|---:|
 | TypeScript type checking | Passed |
-| P1-05C-E unit tests | 202 passed |
-| P1-05C-E DDL verification | 61 passed |
-| P1-05C-F-R test suite | 211 passed across 12 files |
+| P1 unit tests | 202 passed |
+| P1 DDL verification | 61 passed |
+| P1 test suite | 211 passed across 12 files |
 | Canonicalization verification | Passed |
 | Request digest test vectors | Passed |
 

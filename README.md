@@ -1,6 +1,6 @@
 PVCS — Persistent Virtual Character System
 
-A local-first system for building persistent virtual characters with stable identities, long-term memory, evolving relationships, and continuous interaction.
+A local-first project exploring persistent virtual characters, with design goals that include stable identities, long-term memory, evolving relationships, and continuity across interactions.
 
 1. Introduction
 
@@ -13,6 +13,8 @@ Rather than treating a character as a temporary persona generated for each conve
 The language model serves as the character's cognitive and expressive engine, while the surrounding system manages identity, memory, state, permissions, and continuity.
 
 2. Project Vision
+
+The initial product scope is a single-user experience centered on one persistent character.
 
 The long-term vision of PVCS is to create a virtual character that can:
 
@@ -60,7 +62,7 @@ This separation allows the character to retain its identity while using external
 
 The project follows several core principles:
 
-- Local-first: Prioritize local data ownership and user control.
+- Local-first: Describes prioritizing local data and state management, ownership, and user control; it does not guarantee model inference occurs entirely on-device. When a user configures a remote model, relevant context may be sent to that model provider.
 - Persistent identity: Maintain consistent character foundations across interactions.
 - Traceable memory: Keep meaningful records of how information is acquired and maintained.
 - Controlled evolution: Allow development without unrestricted personality drift.
@@ -78,6 +80,8 @@ The project is currently progressing through P1, focusing on controlled state up
 The system is not yet a complete end-user product. Features described in the project vision and architectural concepts represent ongoing development goals unless explicitly identified as implemented.
 
 For verified milestones, test results, and remaining work, see the [Development Status](docs/DEVELOPMENT_STATUS.md).
+
+For engineering foundations, validation scope, recorded results, and limitations, see [Engineering and Validation](docs/ENGINEERING_AND_VALIDATION.md).
 
 6. Future Research Directions
 
